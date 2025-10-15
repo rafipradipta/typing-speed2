@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Speed Test</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f7fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: #0077cc;
+    }
+    #text-display {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 80%;
+      max-width: 600px;
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    textarea {
+      width: 80%;
+      max-width: 600px;
+      height: 100px;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+    button {
+      background-color: #0077cc;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>⌨️ Typing Speed Test</h1>
+
+  <div id="text-display"></div>
+
+  <textarea id="input-area" placeholder="Start typing here..." disabled></textarea>
+  <br>
+  <button id="start-btn">Start Test</button>
+
+  <div id="result"></div>
+
+  <script>
+    const texts = [
+      "Practice makes perfect",
+      "Typing fast requires focus",
+      "Speed and accuracy matter most",
+      "Consistency improves typing skills lmao",
+      "Stay calm and keep typing"
+    ];
+
+    const textDisplay = document.getElementById("text-display");
+    const inputArea = document.getElementById("input-area");
+    const startBtn = document.getElementById("start-btn");
+    const result = document.getElementById("result");
+
+    let startTime, endTime, currentText;
+
+    startBtn.addEventListener("click", () => {
+      currentText = texts[Math.floor(Math.random() * texts.length)];
+      textDisplay.textContent = currentText;
+      inputArea.value = "";
+      inputArea.disabled = false;
+      inputArea.focus();
+      result.textContent = "";
+      startBtn.disabled = true;
+
+      startTime = new Date().getTime();
+    });
+
+    inputArea.addEventListener("input", () => {
+      if (inputArea.value === currentText) {
+        endTime = new Date().getTime();
+        const timeTaken = (endTime - startTime) / 1000; // detik
+        const wordCount = currentText.split(" ").length;
+        const wpm = Math.round((wordCount / timeTaken) * 60);
+
+        result.textContent = `✅ Done! Time: ${timeTaken.toFixed(2)}s | Speed: ${wpm} WPM`;
+        inputArea.disabled = true;
+        startBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
